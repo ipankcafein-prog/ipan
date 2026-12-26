@@ -6,10 +6,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Debug structure
+        run: |
+          echo "=== ROOT ==="
+          ls -la
+          echo "=== WORKFLOWS ==="
+          ls -la .github/workflows || true
+
       - name: Unzip VRM.zip
         run: |
           unzip VRM.zip -d .
-          ls -la VRM
+          echo "=== SETELAH UNZIP ==="
+          ls -la
+          find . -maxdepth 3 -name "build.gradle" -o -name "settings.gradle"
 
       - name: Fix Gradle files
         run: |
@@ -86,6 +95,7 @@ EOF5
       - name: Build APK
         run: |
           cd VRM
+          cat build.gradle
           gradle wrapper --gradle-version 8.1.1
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
